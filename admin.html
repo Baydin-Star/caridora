@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARIDORA · Yönetim, Sipariş &amp; Canlı Sohbet Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+  <style>
+    .admin-wrap { max-width: 1380px; margin: 0 auto; padding: 1.5rem var(--gutter) 4rem; }
+    .admin-topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+    .kpi-card { padding: 1.15rem; border-radius: var(--radius-md); background: var(--surface-1); border: 1px solid var(--border); }
+    .kpi-card small { display: block; font-size: 0.76rem; color: var(--muted); }
+    .kpi-card strong { display: block; font-size: 1.55rem; font-family: var(--font-mono); margin-top: 0.25rem; color: var(--ink); }
+    .admin-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .admin-panel[hidden] { display: none; }
+    .order-card { padding: 1.2rem; border-radius: var(--radius-md); background: var(--surface-1); border: 1px solid var(--border-strong); margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .order-card__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .order-controls { display: grid; grid-template-columns: 1.2fr 1fr 1.5fr auto auto; gap: 0.55rem; align-items: center; }
+    .chat-admin-layout { display: grid; grid-template-columns: 320px 1fr; gap: 1rem; min-height: 480px; }
+    .session-list { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem; overflow-y: auto; max-height: 540px; }
+    .session-btn { padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); text-align: left; cursor: pointer; }
+    .session-btn.is-active { border-color: var(--accent); background: var(--accent-subtle); }
+    .chat-thread-box { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; }
+    .prod-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .prod-admin-card { padding: 1.1rem; border-radius: var(--radius-md); background: var(--surface-1); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 0.75rem; }
+    .tier-edit-row { display: grid; grid-template-columns: 1fr 140px; gap: 0.5rem; align-items: center; font-size: 0.84rem; }
+    .login-gate { max-width: 420px; margin: 12vh auto; padding: 2rem; border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border-accent); display: flex; flex-direction: column; gap: 1rem; }
+    @media (max-width: 960px) {
+      .kpi-grid, .prod-admin-grid { grid-template-columns: 1fr 1fr; }
+      .order-controls, .chat-admin-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .prod-admin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PIN LOGIN GATE -->
+  <div id="adminLoginGate" class="login-gate">
+    <div class="brand">
+      <span class="brand__emblem">
+        <svg viewBox="0 0 28 28" fill="none"><path d="M5 19.5C5 11.492 11.492 5 19.5 5H24V10.5C24 16.851 18.851 22 12.5 22H8.5L5 24.5V19.5Z" stroke="#c89d6c" stroke-width="2"/></svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">CARIDORA ADMIN</span>
+        <span class="brand__tag">SİPARİŞ, STOK &amp; CANLI SOHBET MERKEZİ</span>
+      </span>
+    </div>
+    <p style="font-size:0.86rem;color:var(--muted);">
+      Üretimhane yönetim paneline giriş yapın. (Yerel önizleme varsayılan PIN: <strong class="mono" style="color:var(--accent-hover);">2026</strong>)
+    </p>
+    <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:0.75rem;">
+      <input type="password" id="adminPinInput" class="input-field mono" value="2026" placeholder="Admin PIN" required>
+      <button type="submit" class="btn btn--full">Yönetim Paneline Gir</button>
+      <a href="./index.html" class="btn btn--ghost btn--full">← Mağaza Vitrinine Dön</a>
+    </form>
+  </div>
+
+  <!-- MAIN ADMIN WORKSPACE -->
+  <div id="adminWorkspace" class="admin-wrap" hidden>
+    <header class="admin-topbar">
+      <div class="brand">
+        <span class="brand__emblem">
+          <svg viewBox="0 0 28 28" fill="none"><path d="M5 19.5C5 11.492 11.492 5 19.5 5H24V10.5C24 16.851 18.851 22 12.5 22H8.5L5 24.5V19.5Z" stroke="#c89d6c" stroke-width="2"/></svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">CARIDORA YÖNETİM MERKEZİ</span>
+          <span class="brand__tag">CANLI SİPARİŞ · WHATSAPP · FİYAT &amp; STOK KONTROLÜ</span>
+        </span>
+      </div>
+
+      <div style="display:flex;gap:0.55rem;align-items:center;">
+        <button type="button" class="btn btn--sm btn--secondary" id="refreshAdminBtn">Verileri Yenile</button>
+        <a href="./index.html" class="btn btn--sm">Mağazayı Görüntüle →</a>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi-card"><small>TOPLAM SİPARİŞ CİROSU</small><strong id="kpiRevenue">0,00 TL</strong></div>
+      <div class="kpi-card"><small>KAYITLI SİPARİŞLER</small><strong id="kpiOrders">0</strong></div>
+      <div class="kpi-card"><small>CANLI SOHBET OTURUMU</small><strong id="kpiChats">0</strong></div>
+      <div class="kpi-card"><small>B2B &amp; STOK ALARMLARI</small><strong id="kpiLeads">0</strong></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button type="button" class="tab-pill is-active" data-adm-tab="orders">Siparişler &amp; Kargo Durumu</button>
+      <button type="button" class="tab-pill" data-adm-tab="chats">Canlı Sohbet Kutusu (Live Chat)</button>
+      <button type="button" class="tab-pill" data-adm-tab="products">Ürünler, Fiyatlar &amp; Stok (14 SKU)</button>
+      <button type="button" class="tab-pill" data-adm-tab="settings">WhatsApp, IBAN &amp; Talepler</button>
+    </div>
+
+    <!-- TAB 1: ORDERS -->
+    <section id="admPanelOrders" class="admin-panel">
+      <div id="adminOrdersList"></div>
+    </section>
+
+    <!-- TAB 2: LIVE CHAT INBOX -->
+    <section id="admPanelChats" class="admin-panel" hidden>
+      <div class="chat-admin-layout">
+        <div class="session-list" id="adminChatSessions"></div>
+        <div class="chat-thread-box">
+          <div id="adminChatMessages" class="chat-messages" style="height:380px;"></div>
+          <form id="adminChatReplyForm" style="display:flex;gap:0.5rem;">
+            <input type="text" id="adminChatReplyInput" class="input-field" style="flex:1;" placeholder="Müşteriye canlı yanıt yazın (anında sitedeki sohbet penceresine düşer)...">
+            <button type="submit" class="btn">Canlı Yanıt Gönder</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PRODUCTS & STOCK -->
+    <section id="admPanelProducts" class="admin-panel" hidden>
+      <div class="prod-admin-grid" id="adminProductsGrid"></div>
+    </section>
+
+    <!-- TAB 4: WHATSAPP, IBAN SETTINGS & LEADS -->
+    <section id="admPanelSettings" class="admin-panel" hidden>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+        <form id="adminSettingsForm" class="lab-panel">
+          <h3 style="font-size:1.15rem;">WhatsApp, Banka IBAN &amp; Kargo Ayarları</h3>
+          <label class="slider-group">
+            <span style="font-size:0.82rem;color:var(--muted);">WhatsApp Sipariş &amp; Destek Numarası (Ülke koduyla, örn: 905321112233)</span>
+            <input type="text" id="setWhatsapp" class="input-field mono" required>
+          </label>
+          <label class="slider-group">
+            <span style="font-size:0.82rem;color:var(--muted);">Canlı Destek Uzman Başlığı</span>
+            <input type="text" id="setAgentName" class="input-field">
+          </label>
+          <label class="slider-group">
+            <span style="font-size:0.82rem;color:var(--muted);">Banka Adı</span>
+            <input type="text" id="setBankName" class="input-field">
+          </label>
+          <label class="slider-group">
+            <span style="font-size:0.82rem;color:var(--muted);">IBAN Alıcı Unvanı / Ad Soyad</span>
+            <input type="text" id="setIbanHolder" class="input-field">
+          </label>
+          <label class="slider-group">
+            <span style="font-size:0.82rem;color:var(--muted);">IBAN Numarası</span>
+            <input type="text" id="setIbanNumber" class="input-field mono">
+          </label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+            <label class="slider-group">
+              <span style="font-size:0.82rem;color:var(--muted);">Ücretsiz Kargo Limiti (TL)</span>
+              <input type="number" id="setFreeShip" class="input-field mono">
+            </label>
+            <label class="slider-group">
+              <span style="font-size:0.82rem;color:var(--muted);">Standart Termal Kargo (TL)</span>
+              <input type="number" id="setShipFee" class="input-field mono">
+            </label>
+          </div>
+          <button type="submit" class="btn">Ayarları Kaydet &amp; Mağazada Yayınla</button>
+        </form>
+
+        <div class="lab-panel">
+          <h3 style="font-size:1.15rem;">B2B Toptan &amp; Yavru/Stok Alarm Talepleri</h3>
+          <div id="adminLeadsList" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast-viewport" id="toastViewport"></div>
+
+  <script src="./scripts/catalog.js"></script>
+  <script src="./scripts/cloud-store.js"></script>
+  <script>
+    (function () {
+      "use strict";
+      let adminPin = window.sessionStorage.getItem("caridora_admin_pin") || "";
+      let overviewData = null;
+      let activeChatSession = null;
+
+      function toast(msg) {
+        const vp = document.getElementById("toastViewport");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        vp.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3000);
+      }
+
+      function formatTL(val) {
+        return Number(val).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+      }
+
+      async function apiAdmin(path, method, body) {
+        const res = await fetch(path, {
+          method: method || "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Pin": adminPin
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        return res.json();
+      }
+
+      async function loadOverview() {
+        const data = await apiAdmin("/api/admin/overview", "GET");
+        if (!data || !data.ok) {
+          document.getElementById("adminLoginGate").hidden = false;
+          document.getElementById("adminWorkspace").hidden = true;
+          if (adminPin) toast("PIN doğrulanamadı.");
+          return;
+        }
+        document.getElementById("adminLoginGate").hidden = true;
+        document.getElementById("adminWorkspace").hidden = false;
+        overviewData = data;
+        renderAll();
+      }
+
+      function renderAll() {
+        if (!overviewData) return;
+        const orders = overviewData.orders || [];
+        const totalKurus = orders.reduce(function (acc, o) { return acc + (o.total_kurus || 0); }, 0);
+        document.getElementById("kpiRevenue").textContent = formatTL(totalKurus / 100);
+        document.getElementById("kpiOrders").textContent = String(orders.length);
+        document.getElementById("kpiChats").textContent = String((overviewData.chatSessions || []).length);
+        document.getElementById("kpiLeads").textContent = String((overviewData.leads || []).length);
+
+        renderOrders(orders);
+        renderChats();
+        renderProducts(overviewData.products || []);
+        renderSettingsAndLeads(overviewData.settings || {}, overviewData.leads || []);
+      }
+
+      function renderOrders(orders) {
+        const box = document.getElementById("adminOrdersList");
+        if (!orders.length) {
+          box.innerHTML = '<p style="color:var(--muted);">Henüz sipariş bulunmuyor.</p>';
+          return;
+        }
+        const statusOptions = [
+          { v: "confirmed", l: "1. Sipariş Alındı" },
+          { v: "fasting", l: "2. 24s Açlık Protokolünde" },
+          { v: "packed", l: "3. Saf O₂ & EPS Paketlendi" },
+          { v: "shipped", l: "4. Ekspres Kargoya Verildi" },
+          { v: "delivered", l: "5. Canlı Teslim Edildi" }
+        ];
+
+        box.innerHTML = orders.map(function (o) {
+          const itemsStr = (o.items || []).map(function (i) {
+            return i.qty + "x " + i.name + " (" + i.tierLabel + ")";
+          }).join(" · ");
+          const opts = statusOptions.map(function (so) {
+            return '<option value="' + so.v + '"' + (o.status === so.v ? " selected" : "") + ">" + so.l + "</option>";
+          }).join("");
+          const cleanPhone = String(o.customer_phone || "").replace(/\D/g, "");
+          const waPhone = cleanPhone.startsWith("0") ? "9" + cleanPhone : cleanPhone;
+          const waLink = "https://wa.me/" + (waPhone || overviewData.settings.whatsappNumber) + "?text=" +
+            encodeURIComponent("Merhaba " + o.customer_name + ", CARIDORA " + o.order_code + " numaralı siparişiniz hakkında bilgilendirme:");
+
+          return (
+            '<article class="order-card" data-ord="' + o.order_code + '">' +
+            '<div class="order-card__head">' +
+            "<div><strong class='mono' style='color:var(--accent-hover);font-size:1.05rem;'>" + o.order_code + "</strong> · <strong>" + o.customer_name + "</strong> (" + o.customer_phone + ")</div>" +
+            "<strong class='mono' style='font-size:1.08rem;'>" + formatTL((o.total_kurus || 0) / 100) + " · " + String(o.payment_method).toUpperCase() + "</strong>" +
+            "</div>" +
+            '<div style="font-size:0.86rem;color:var(--ink-soft);"><strong>Ürünler:</strong> ' + itemsStr + "</div>" +
+            '<div style="font-size:0.83rem;color:var(--muted);"><strong>Teslimat:</strong> ' + o.city + (o.district ? " / " + o.district : "") + " — " + o.address + " (" + o.delivery_mode + ")</div>" +
+            '<div class="order-controls">' +
+            '<select class="select-field" data-ord-status>' + opts + "</select>" +
+            '<input type="text" class="input-field mono" data-ord-track placeholder="Kargo Takip No" value="' + (o.tracking_number || "") + '">' +
+            '<input type="text" class="input-field" data-ord-note placeholder="Üretimhane durum notu..." value="' + (o.status_note || "") + '">' +
+            '<button type="button" class="btn btn--sm" data-save-ord="' + o.order_code + '">Durumu Kaydet</button>' +
+            '<a href="' + waLink + '" target="_blank" rel="noopener" class="btn btn--emerald btn--sm">WhatsApp</a>' +
+            "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderChats() {
+        const sessions = overviewData.chatSessions || [];
+        const allMsgs = overviewData.chatMessages || [];
+        const sessEl = document.getElementById("adminChatSessions");
+        const msgEl = document.getElementById("adminChatMessages");
+
+        if (!sessions.length) {
+          sessEl.innerHTML = '<p style="color:var(--muted);font-size:0.84rem;padding:0.5rem;">Henüz canlı sohbet mesajı yok.</p>';
+          msgEl.innerHTML = '<p style="color:var(--muted);font-size:0.84rem;">Sitedeki sağ alt sohbet penceresinden yazılan mesajlar burada canlı görünür.</p>';
+          return;
+        }
+        if (!activeChatSession) activeChatSession = sessions[0].session_id;
+
+        sessEl.innerHTML = sessions.map(function (s) {
+          return (
+            '<button type="button" class="session-btn' + (s.session_id === activeChatSession ? " is-active" : "") + '" data-pick-sess="' + s.session_id + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            "<strong>" + (s.customer_name || "Ziyaretçi") + "</strong>" +
+            (s.unread_count > 0 ? '<span class="pill pill--emerald">' + s.unread_count + " Yeni</span>" : "") +
+            "</div>" +
+            '<small class="mono" style="color:var(--muted);font-size:0.7rem;">' + s.session_id.slice(0, 16) + "</small>" +
+            "</button>"
+          );
+        }).join("");
+
+        const thread = allMsgs.filter(function (m) { return m.session_id === activeChatSession; });
+        msgEl.innerHTML = thread.map(function (m) {
+          const cls = m.sender === "customer" ? "chat-bubble chat-bubble--customer" : "chat-bubble chat-bubble--specialist";
+          return '<div class="' + cls + '"><small>' + m.sender.toUpperCase() + "</small>" + m.message + "</div>";
+        }).join("");
+        msgEl.scrollTop = msgEl.scrollHeight;
+      }
+
+      function renderProducts(products) {
+        const grid = document.getElementById("adminProductsGrid");
+        grid.innerHTML = products.map(function (p) {
+          const tiersInputs = (p.tiers || []).map(function (t, idx) {
+            return (
+              '<div class="tier-edit-row">' +
+              "<span>" + t.label + " (" + t.sub + ")</span>" +
+              '<input type="number" step="0.01" class="input-field mono" data-tier-price="' + idx + '" value="' + t.price + '">' +
+              "</div>"
+            );
+          }).join("");
+
+          return (
+            '<div class="prod-admin-card" data-prod-card="' + p.id + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">' +
+            "<strong>" + p.name + " <small class='mono' style='color:var(--muted);'>(" + p.sku + ")</small></strong>" +
+            '<label style="display:flex;align-items:center;gap:0.4rem;font-size:0.82rem;">Stok: <input type="number" class="input-field mono" style="width:82px;" data-prod-stock value="' + p.stockCount + '"></label>' +
+            "</div>" +
+            tiersInputs +
+            '<button type="button" class="btn btn--sm btn--secondary" data-save-prod="' + p.id + '">Fiyat &amp; Stoğu Güncelle</button>' +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function renderSettingsAndLeads(s, leads) {
+        document.getElementById("setWhatsapp").value = s.whatsappNumber || "";
+        document.getElementById("setAgentName").value = s.whatsappAgentName || "";
+        document.getElementById("setBankName").value = s.bankName || "";
+        document.getElementById("setIbanHolder").value = s.ibanHolder || "";
+        document.getElementById("setIbanNumber").value = s.ibanNumber || "";
+        document.getElementById("setFreeShip").value = s.freeShippingThreshold || "1500";
+        document.getElementById("setShipFee").value = s.standardThermalShipping || "165";
+
+        const leadsBox = document.getElementById("adminLeadsList");
+        if (!leads.length) {
+          leadsBox.innerHTML = '<p style="color:var(--muted);font-size:0.85rem;">Henüz B2B veya stok alarm kaydı yok.</p>';
+        } else {
+          leadsBox.innerHTML = leads.map(function (l) {
+            return (
+              '<div style="padding:0.75rem;border-radius:8px;background:var(--bg);border:1px solid var(--border);font-size:0.84rem;">' +
+              "<strong>[" + l.type.toUpperCase() + "] " + l.name + "</strong> · <span class='mono'>" + l.contact + "</span>" +
+              '<div style="color:var(--muted);margin-top:0.25rem;">' + l.details + "</div>" +
+              "</div>"
+            );
+          }).join("");
+        }
+      }
+
+      /* Events */
+      document.getElementById("pinLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        adminPin = document.getElementById("adminPinInput").value.trim();
+        window.sessionStorage.setItem("caridora_admin_pin", adminPin);
+        loadOverview();
+      });
+
+      document.getElementById("refreshAdminBtn").addEventListener("click", loadOverview);
+
+      document.querySelectorAll("[data-adm-tab]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const t = btn.getAttribute("data-adm-tab");
+          document.querySelectorAll("[data-adm-tab]").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+          document.getElementById("admPanelOrders").hidden = t !== "orders";
+          document.getElementById("admPanelChats").hidden = t !== "chats";
+          document.getElementById("admPanelProducts").hidden = t !== "products";
+          document.getElementById("admPanelSettings").hidden = t !== "settings";
+        });
+      });
+
+      document.getElementById("adminOrdersList").addEventListener("click", async function (e) {
+        const btn = e.target.closest("[data-save-ord]");
+        if (!btn) return;
+        const code = btn.getAttribute("data-save-ord");
+        const card = btn.closest("[data-ord]");
+        await apiAdmin("/api/admin/orders/status", "POST", {
+          orderCode: code,
+          status: card.querySelector("[data-ord-status]").value,
+          trackingNumber: card.querySelector("[data-ord-track]").value,
+          statusNote: card.querySelector("[data-ord-note]").value
+        });
+        toast(code + " sipariş durumu güncellendi!");
+        loadOverview();
+      });
+
+      document.getElementById("adminChatSessions").addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-pick-sess]");
+        if (!btn) return;
+        activeChatSession = btn.getAttribute("data-pick-sess");
+        renderChats();
+      });
+
+      document.getElementById("adminChatReplyForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const inp = document.getElementById("adminChatReplyInput");
+        const msg = inp.value.trim();
+        if (!msg || !activeChatSession) return;
+        inp.value = "";
+        await apiAdmin("/api/admin/chat/reply", "POST", { sessionId: activeChatSession, message: msg });
+        toast("Canlı yanıt müşteriye gönderildi.");
+        loadOverview();
+      });
+
+      document.getElementById("adminProductsGrid").addEventListener("click", async function (e) {
+        const btn = e.target.closest("[data-save-prod]");
+        if (!btn) return;
+        const pid = btn.getAttribute("data-save-prod");
+        const card = btn.closest("[data-prod-card]");
+        const stockCount = Number(card.querySelector("[data-prod-stock]").value);
+        const tiers = Array.from(card.querySelectorAll("[data-tier-price]")).map(function (inp) {
+          return { price: Number(inp.value) };
+        });
+        await apiAdmin("/api/admin/products/update", "POST", { id: pid, stockCount: stockCount, tiers: tiers });
+        toast("Ürün fiyat ve stoğu canlı mağazada güncellendi!");
+        loadOverview();
+      });
+
+      document.getElementById("adminSettingsForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        await apiAdmin("/api/admin/settings", "POST", {
+          whatsappNumber: document.getElementById("setWhatsapp").value.trim(),
+          whatsappAgentName: document.getElementById("setAgentName").value.trim(),
+          bankName: document.getElementById("setBankName").value.trim(),
+          ibanHolder: document.getElementById("setIbanHolder").value.trim(),
+          ibanNumber: document.getElementById("setIbanNumber").value.trim(),
+          freeShippingThreshold: document.getElementById("setFreeShip").value.trim(),
+          standardThermalShipping: document.getElementById("setShipFee").value.trim()
+        });
+        toast("WhatsApp, IBAN ve kargo ayarları kaydedildi!");
+        loadOverview();
+      });
+
+      if (adminPin) loadOverview();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "caridora-commerce-platform",
+  "version": "2.1.0",
+  "description": "CARIDORA — Full-Stack Purebred Shrimp E-Commerce, WhatsApp Concierge, Live Chat & Admin System",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings server.js"
+  }
+}

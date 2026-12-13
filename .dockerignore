@@ -1,0 +1,9 @@
+.git
+.gitignore
+.taste-skill
+node_modules
+data/*.sqlite
+data/*.sqlite-shm
+data/*.sqlite-wal
+WhatsApp Unknown*
+*.log

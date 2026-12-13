@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CARIDORA · Safkan Süs Karidesi, Genetik Seçilim &amp; Biyotop Üretim Evi</title>
+  <meta name="description" content="On kayıtlı aktif toprak tankında üretilen safkan Caridina BOA, Red Fancy Tiger, Taiwan Bee ve Neocaridina kolonileri, su altı formu Bucephalandra tasarımları ve %100 canlı varış garantili termal sevkiyat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+
+  <!-- LAYER 1: TOP PRECISION TELEMETRY & GUARANTEE BAR -->
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__dispatch">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span id="liveDispatchStatus">Canlı Sevkiyat Takvimi: Pazartesi – Çarşamba Ekspres Çıkış (Hafta Sonu Beklemesiz)</span>
+      </div>
+
+      <div class="topbar__highlights">
+        <span>%100 Canlı Varış Garantisi</span>
+        <span>·</span>
+        <span class="tabular">1.500,00 TL Üzeri Ücretsiz EPS Termal Kargo</span>
+      </div>
+
+      <div class="topbar__links">
+        <button type="button" id="openTrackOrderTopBtn">Sipariş Takip</button>
+        <button type="button" id="openCertBtn">Canlı Varış Sertifikası</button>
+        <a href="#su-laboratuvari">Su Testi</a>
+        <a href="./admin.html">Yönetim Paneli</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LAYER 2: STICKY TRANSLUCENT ARCHITECTURAL COMMAND HEADER -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="#ust" class="brand" aria-label="Caridora Ana Sayfa">
+        <span class="brand__emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none">
+            <path d="M5 19.5C5 11.492 11.492 5 19.5 5H24V10.5C24 16.851 18.851 22 12.5 22H8.5L5 24.5V19.5Z" stroke="#c89d6c" stroke-width="2"/>
+            <path d="M10.5 14.5H18.5M13 10.5H19.5" stroke="#f4f1ea" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">CARIDORA</span>
+          <span class="brand__tag">SAFKAN KARİDES &amp; BİYOTOP ÜRETİM EVİ</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Ana Bölümler">
+        <a href="#kategoriler">Kategoriler</a>
+        <a href="#magaza">Mağaza</a>
+        <a href="#su-laboratuvari">Su Laboratuvarı</a>
+        <a href="#uretimhane">Üretimhane</a>
+        <a href="#kalite">Sınıflandırma</a>
+        <a href="#sevkiyat">Sevkiyat</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cmd-trigger" id="openCmdSearchBtn" aria-label="Hızlı ürün ve su değeri arama">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <span>Hızlı Ara</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button type="button" class="icon-action" id="openCompareBtn" aria-label="Tür karşılaştırma tablosu" title="Karşılaştır">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+          </svg>
+          <span class="action-label action-label--wide">Karşılaştır</span>
+          <span class="count-pill" id="compareCountBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-action" id="filterFavsHeaderBtn" aria-label="Favori ürünlerim" title="Favoriler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 21s-6.7-4.35-9.33-8.18C.8 10.1 2.08 5.8 5.88 4.68c2.16-.64 4.46.18 6.12 2.04 1.66-1.86 3.96-2.68 6.12-2.04 3.8 1.12 5.08 5.42 3.21 8.14C18.7 16.65 12 21 12 21z"/>
+          </svg>
+          <span class="action-label action-label--wide">Favoriler</span>
+          <span class="count-pill" id="favCountBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-action" id="openTrackHeaderBtn" aria-label="Sipariş takip sorgulama" title="Sipariş Takip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+          </svg>
+          <span class="action-label action-label--wide">Takip</span>
+        </button>
+
+        <button type="button" class="icon-action cart-trigger" id="openCartBtn" aria-label="Sepetim ve sipariş onayı">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-label">Sepetim</span>
+          <span class="count-pill" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-quick-nav" aria-label="Mobil hızlı gezinme">
+      <a href="#kategoriler">Kategoriler</a>
+      <a href="#magaza">Mağaza (14)</a>
+      <a href="#su-laboratuvari">Su Testi</a>
+      <a href="#uretimhane">10 Tank HD</a>
+      <a href="#kalite">Karşılaştırma</a>
+      <a href="#sevkiyat">Termal Kargo</a>
+    </nav>
+  </header>
+
+  <main id="ust">
+    <!-- LAYER 3: ARCHITECTURAL SPLIT HERO + DUAL-SOURCE CINEMA CONSOLE -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div>
+            <span class="pill pill--emerald">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>Yerli Aktif Toprak Üretimi · 10 Kayıtlı Tank</span>
+            </span>
+
+            <h1 id="heroTitle" class="hero__title">
+              Safkan Karides Genetiği. %100 Canlı Varış Sözü.
+            </h1>
+          </div>
+
+          <p class="hero__desc">
+            İthalat yorgunu veya kargo riski alıcıya bırakılan canlılar yerine; kendi on tanklık tesisimizde su altı adaptasyonunu tamamlamış yüksek sınıf Caridina, Taiwan Bee ve Neocaridina kolonileri üretiyoruz.
+          </p>
+
+          <div class="hero__metrics">
+            <div class="metric-cell">
+              <strong class="mono">%100 Garanti</strong>
+              <span>Kayıpsız canlı varış sözleşmesi</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">10 Canlı Tank</strong>
+              <span>Filtresiz HD kayıt ve TDS etiketi</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">24s Protokol</strong>
+              <span>Açlık dinlendirmesi + saf oksijen</span>
+            </div>
+            <div class="metric-cell">
+              <strong class="mono">30 mm EPS</strong>
+              <span>Termal strafor zırh + ısı/buz aküsü</span>
+            </div>
+          </div>
+
+          <div class="hero__cta-row">
+            <a href="#magaza" class="btn btn--lg">
+              <span>Safkan Koleksiyonu Keşfet</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#su-laboratuvari" class="btn btn--lg btn--secondary">
+              <span>Su Uyumluluk Laboratuvarı</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Dual-Source Cinema Console -->
+        <div class="cinema-console" aria-label="Canlı makro ve üretimhane video konsolu">
+          <div class="cinema-console__top">
+            <div style="display:flex;align-items:center;gap:0.55rem;">
+              <span class="pill pill--accent" id="heroTankBadge">TANK A · AKTİF TOPRAK</span>
+              <span style="font-size:0.8rem;color:var(--muted);" id="heroGradeBadge">SS / SSS Seçilmiş Hat</span>
+            </div>
+
+            <div class="source-segmented" role="group" aria-label="Video kaynağı seçimi">
+              <button type="button" class="is-active" data-hero-source="flow">4K Stüdyo Makro</button>
+              <button type="button" data-hero-source="auth">Üretimhane Orijinal HD</button>
+            </div>
+          </div>
+
+          <div class="cinema-viewport">
+            <video
+              id="heroMainVideo"
+              autoplay
+              muted
+              loop
+              playsinline
+              width="1280"
+              height="720"
+              preload="metadata"
+              poster="./public/media/flow/flow-01-red-fancy-hero-poster.webp"
+            >
+              <source id="heroMainSource" src="./public/media/flow/flow-01-red-fancy-hero.mp4" type="video/mp4">
+            </video>
+
+            <div class="cinema-hud-top">
+              <span class="pill" id="heroModeIndicator">Google Flow Makro Sinema</span>
+              <button type="button" class="motion-btn" id="heroPauseToggle">Duraklat</button>
+            </div>
+          </div>
+
+          <div class="cinema-chapters" id="heroChapterTabs" role="tablist" aria-label="Öne çıkan soy hatları"></div>
+
+          <div class="cinema-telemetry">
+            <div class="telemetry-cells">
+              <div class="telemetry-item">
+                <small>HEDEF pH</small>
+                <strong id="heroTelePh">5.6 – 6.0</strong>
+              </div>
+              <div class="telemetry-item">
+                <small>İLETKENLİK (TDS)</small>
+                <strong id="heroTeleTds">132 ppm</strong>
+              </div>
+              <div class="telemetry-item">
+                <small>SERTLİK</small>
+                <strong id="heroTeleGh">GH 5 · KH 0</strong>
+              </div>
+              <div class="telemetry-item">
+                <small>SU SICAKLIĞI</small>
+                <strong id="heroTeleTemp">21.5 °C</strong>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn--sm" id="heroInspectBtn" data-hero-product="red-fancy-tiger">
+              Bu Hattı İncele
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 4-PILLAR CATEGORY ARCHITECTURE -->
+    <section id="kategoriler" class="section" aria-labelledby="catHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="catHeading">Uzmanlık Kategorileri</h2>
+            <p>
+              Su kimyanıza göre ayrıştırılmış safkan Caridina ve Neocaridina hatları, kendi karides tanklarımızdan hasat edilen ilaçsız biyotop bitkileri ve kabuk gelişim ekipmanları.
+            </p>
+          </div>
+          <span class="pill mono">14 Kayıtlı Üretim &amp; Biyotop Seçkisi</span>
+        </div>
+
+        <div class="category-grid">
+          <button type="button" class="cat-card" data-jump-category="caridina">
+            <div class="cat-card__media">
+              <video loading="lazy" autoplay muted loop playsinline width="1280" height="720" preload="metadata" poster="./public/media/flow/flow-06-black-galaxy-boa-poster.webp">
+                <source src="./public/media/flow/flow-06-black-galaxy-boa.mp4" type="video/mp4">
+              </video>
+              <span class="pill pill--ocean cat-card__pill">RO Osmos · pH 5.5–6.0</span>
+            </div>
+            <div class="cat-card__body">
+              <span class="cat-card__title">Caridina &amp; BOA Koleksiyonu</span>
+              <span class="cat-card__desc">Black Galaxy BOA, Red Fancy Tiger ve Blue Shadow Panda Taiwan Bee damızlık hatları.</span>
+              <span class="cat-card__foot">
+                <span>3 Safkan Koleksiyon</span>
+                <span>1.850 TL'den →</span>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="cat-card" data-jump-category="neocaridina">
+            <div class="cat-card__media">
+              <video loading="lazy" autoplay muted loop playsinline width="1280" height="720" preload="metadata" poster="./public/media/flow/flow-02-yellow-goldenback-poster.webp">
+                <source src="./public/media/flow/flow-02-yellow-goldenback.mp4" type="video/mp4">
+              </video>
+              <span class="pill pill--emerald cat-card__pill">Çeşme Suyu · pH 6.8–7.8</span>
+            </div>
+            <div class="cat-card__body">
+              <span class="cat-card__title">Neocaridina &amp; Biyotop Ekibi</span>
+              <span class="cat-card__desc">Dinlenmiş şebeke suyunda hızla üreyen Yellow Goldenback, Bloody Mary ve Clea Helena.</span>
+              <span class="cat-card__foot">
+                <span>3 Dayanıklı Koloni</span>
+                <span>240 TL'den →</span>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="cat-card" data-jump-category="biotope">
+            <div class="cat-card__media">
+              <video loading="lazy" autoplay muted loop playsinline width="1280" height="720" preload="metadata" poster="./public/media/flow/flow-07-bonsai-moss-tree-poster.webp">
+                <source src="./public/media/flow/flow-07-bonsai-moss-tree.mp4" type="video/mp4">
+              </video>
+              <span class="pill pill--accent cat-card__pill">%100 Su Altı Adaptasyonlu</span>
+            </div>
+            <div class="cat-card__body">
+              <span class="cat-card__title">Bonsai, Bucephalandra &amp; Moss</span>
+              <span class="cat-card__desc">Bakır ve pestisit görmemiş karides tanklarımızdan canlı kök tasarımları ve yoğun mosslar.</span>
+              <span class="cat-card__foot">
+                <span>3 Canlı Tasarım</span>
+                <span>260 TL'den →</span>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="cat-card" data-jump-category="care">
+            <div class="cat-card__media">
+              <video loading="lazy" autoplay muted loop playsinline width="1280" height="720" preload="metadata" poster="./public/media/flow/flow-08-feeding-dish-ritual-poster.webp">
+                <source src="./public/media/flow/flow-08-feeding-dish-ritual.mp4" type="video/mp4">
+              </video>
+              <span class="pill cat-card__pill">Laboratuvar &amp; Hijyen</span>
+            </div>
+            <div class="cat-card__body">
+              <span class="cat-card__title">Mineral, Yem &amp; Seramik Sığınak</span>
+              <span class="cat-card__desc">GH+ remineralizasyon tuzları, Immuno-Chitin wafer yem, borosilikat tabak ve aktif toprak.</span>
+              <span class="cat-card__foot">
+                <span>5 Uzman Ekipman</span>
+                <span>195 TL'den →</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPLETE 14-SKU STRUCTURED FLAGSHIP STOREFRONT -->
+    <section id="magaza" class="section section--alt" aria-labelledby="storeHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="storeHeading">Safkan Koleksiyon &amp; Biyotop Mağazası</h2>
+            <p>
+              Tek kart üzerinden bireysel damızlık veya avantajlı koloni paketini seçin; her ürün kartında stüdyo makro çekim ile gerçek üretimhane kaydı arasında anında geçiş yapın.
+            </p>
+          </div>
+          <span class="pill pill--emerald">Tüm Canlılarda Hediye Adaptasyon Bireyi (+1 / +2 / +4)</span>
+        </div>
+
+        <div class="store-toolbar">
+          <div class="store-toolbar__top">
+            <div class="tab-pills" role="tablist" aria-label="Mağaza kategori filtresi">
+              <button type="button" class="tab-pill is-active" data-cat-tab="all">Tümü (14)</button>
+              <button type="button" class="tab-pill" data-cat-tab="caridina">Caridina · RO Su (3)</button>
+              <button type="button" class="tab-pill" data-cat-tab="neocaridina">Neocaridina · Çeşme Suyu (3)</button>
+              <button type="button" class="tab-pill" data-cat-tab="biotope">Biyotop &amp; Moss (3)</button>
+              <button type="button" class="tab-pill" data-cat-tab="care">Mineral, Yem &amp; Toprak (5)</button>
+              <button type="button" class="tab-pill" data-cat-tab="favorites">Favorilerim</button>
+            </div>
+
+            <div class="store-toolbar__controls">
+              <input
+                type="search"
+                id="storeSearchInput"
+                class="input-field"
+                placeholder="Tür, SKU veya pH/TDS ara..."
+                aria-label="Mağaza içi arama"
+              >
+
+              <select id="storeDifficultySelect" class="select-field" aria-label="Bakım seviyesi">
+                <option value="all">Tüm Seviyeler</option>
+                <option value="easy">Başlangıç Dostu</option>
+                <option value="pro">Koleksiyoner / RO Aktif Toprak</option>
+              </select>
+
+              <select id="storeSortSelect" class="select-field" aria-label="Sıralama ölçütü">
+                <option value="featured">Önerilen Sıralama</option>
+                <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+                <option value="stock-desc">Stok Yoğunluğu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="store-meta-bar">
+            <span id="storeResultSummary">14 ürün listeleniyor · Fiyatlara KDV ve oksijenli termal paketleme dahildir.</span>
+            <button type="button" class="btn btn--sm btn--ghost" id="resetFiltersBtn" style="display:none;">Filtreleri Sıfırla</button>
+          </div>
+        </div>
+
+        <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE 3-STEP WATER COMPATIBILITY & STARTER-KIT LAB -->
+    <section id="su-laboratuvari" class="section" aria-labelledby="labHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="labHeading">Su Uyumluluk &amp; Koloni Hesaplama Laboratuvarı</h2>
+            <p>
+              Yanlış su parametresine yanlış tür seçimi hobicilerin en büyük kayıp nedenidir. Mevcut su değerlerinizi girin; sistemimiz uyumlu hatları, zemin miktarını ve hazır başlangıç setini otomatik oluştursun.
+            </p>
+          </div>
+          <span class="pill pill--accent">Canlı Dozaj &amp; Uyumluluk Motoru</span>
+        </div>
+
+        <div class="lab-workbench">
+          <!-- Left: Diagnostic Controls -->
+          <div class="lab-panel">
+            <div>
+              <div class="lab-step-title">1. Su Kaynağınızı Seçin</div>
+              <div class="water-preset-grid" id="waterPresetGroup">
+                <button type="button" class="preset-btn is-active" data-water-preset="tap">
+                  <strong>Çeşme Suyu</strong>
+                  <span>pH 7.3 · TDS 220</span>
+                </button>
+                <button type="button" class="preset-btn" data-water-preset="ro">
+                  <strong>RO + GH+ Mineral</strong>
+                  <span>pH 5.7 · TDS 130</span>
+                </button>
+                <button type="button" class="preset-btn" data-water-preset="custom">
+                  <strong>Özel Ölçümüm</strong>
+                  <span>Manuel pH &amp; TDS</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="labPhSlider">Ölçülen / Hedef pH Değeri</label>
+                <strong id="labPhVal">pH 7.3</strong>
+              </div>
+              <input type="range" id="labPhSlider" min="5.3" max="8.0" step="0.1" value="7.3">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="labTdsSlider">İletkenlik (TDS Metre Ölçümü)</label>
+                <strong id="labTdsVal">220 ppm</strong>
+              </div>
+              <input type="range" id="labTdsSlider" min="105" max="300" step="5" value="220">
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label-row">
+                <label for="labLitersSlider">Akvaryum Brüt Hacmi</label>
+                <strong id="labLitersVal">40 Litre</strong>
+              </div>
+              <input type="range" id="labLitersSlider" min="15" max="150" step="5" value="40">
+            </div>
+          </div>
+
+          <!-- Right: Live Verdict, Dosage & 1-Click Compatible Starter Bundle -->
+          <div class="lab-panel">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <div>
+                <span class="pill pill--emerald" id="labVerdictBadge">Dinlenmiş Çeşme Suyu Uyumlu</span>
+                <h3 style="font-size:1.25rem;margin-top:0.5rem;" id="labVerdictTitle">Neocaridina Koloni Reçetesi</h3>
+              </div>
+              <button type="button" class="btn btn--sm btn--secondary" id="labFilterStoreBtn">Uyumlu Türleri Mağazada Filtrele</button>
+            </div>
+
+            <p style="font-size:0.9rem;color:var(--muted);" id="labVerdictNote">
+              pH 7.3 ve 220 ppm TDS değerlerinizde Yellow Goldenback, Bloody Mary Sakura ve Clea Helena türleri aktif toprağa ihtiyaç duymadan yüksek yavru verimiyle çoğalır.
+            </p>
+
+            <div class="lab-recipe-grid">
+              <div class="recipe-stat">
+                <small>ÖNERİLEN KOLONİ</small>
+                <strong id="labOutColony">10+2 Canlı</strong>
+              </div>
+              <div class="recipe-stat">
+                <small>ZEMİN / TOPRAK</small>
+                <strong id="labOutSoil">4,5 kg Nötr</strong>
+              </div>
+              <div class="recipe-stat">
+                <small>CANLI MOSS</small>
+                <strong id="labOutMoss">2 Porsiyon</strong>
+              </div>
+              <div class="recipe-stat">
+                <small>HAFTALIK MİNERAL</small>
+                <strong id="labOutMineral">6,0 gr Tuz</strong>
+              </div>
+            </div>
+
+            <div class="bundle-box">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+                <strong style="font-size:0.95rem;">Suyunuza Tam Uyumlu Hazır Başlangıç Seti (%10 Set İndirimi)</strong>
+                <span class="pill pill--accent mono" id="labBundlePriceBadge">1.575,00 TL</span>
+              </div>
+
+              <div class="bundle-items" id="labBundleList"></div>
+
+              <button type="button" class="btn btn--full" id="addLabBundleBtn">
+                Uyumlu 3'lü Başlangıç Setini Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 10-TANK LIVE BREEDING FACILITY TELEMETRY CONSOLE -->
+    <section id="uretimhane" class="section section--alt" aria-labelledby="facilityHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="facilityHeading">Üretimhane Canlı Kayıt &amp; 10-Tank Telemetri Konsolu</h2>
+            <p>
+              Stok fotoğrafı kullanan aracı sitelerin aksine, tesisimizdeki her üretim tankını filtresiz 720p HD video kaydı, filtrasyon yapısı ve gerçek su değerleriyle şeffaf biçimde açıyoruz.
+            </p>
+          </div>
+          <span class="pill pill--emerald">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Tank A – Tank J Doğrulanmış Kayıt</span>
+          </span>
+        </div>
+
+        <div class="facility-console">
+          <!-- Left: Active HD Monitor -->
+          <div class="facility-monitor">
+            <div class="facility-monitor__video">
+              <video
+                id="facilityVideo"
+                loading="lazy"
+                autoplay
+                muted
+                loop
+                playsinline
+                width="1280"
+                height="720"
+                preload="metadata"
+                poster="./public/media/authentic/auth-01-red-fancy-colony-poster.webp"
+              >
+                <source id="facilityVideoSrc" src="./public/media/authentic/auth-01-red-fancy-colony.mp4" type="video/mp4">
+              </video>
+              <div class="facility-monitor__hud">
+                <span class="pill pill--emerald" id="facilityHudCode">TANK A · DOĞRULANMIŞ HD KAYIT</span>
+                <span class="pill mono" id="facilityHudSpecies">Caridina logemanni (SS / SSS)</span>
+              </div>
+            </div>
+
+            <div class="facility-monitor__body">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+                <div>
+                  <h3 id="facilityTitle" style="font-size:1.22rem;">Red Fancy Tiger Anaç Koloni Beslenmesi</h3>
+                  <p id="facilityFiltration" style="font-size:0.82rem;color:var(--muted);margin-top:0.2rem;">
+                    Filtrasyon: Çift Süngerli Hava Pipo + Aktif Toprak
+                  </p>
+                </div>
+                <button type="button" class="btn" id="facilityOrderBtn" data-facility-product="red-fancy-tiger">
+                  Bu Tanktan Koloni Seç
+                </button>
+              </div>
+
+              <div class="facility-telemetry-strip">
+                <div class="recipe-stat"><small>pH DEĞERİ</small><strong id="facPh">5.8</strong></div>
+                <div class="recipe-stat"><small>TDS ÖLÇÜMÜ</small><strong id="facTds">132 ppm</strong></div>
+                <div class="recipe-stat"><small>GH / KH</small><strong id="facGh">GH 5 / KH 0</strong></div>
+                <div class="recipe-stat"><small>SICAKLIK</small><strong id="facTemp">21.4 °C</strong></div>
+                <div class="recipe-stat"><small>SAĞLIK DURUMU</small><strong style="color:#79d2a6;">Aktif Üretim</strong></div>
+              </div>
+
+              <p id="facilityNote" style="font-size:0.9rem;color:var(--ink-soft);line-height:1.58;">
+                Yirmiyi aşkın SS ve SSS sınıfı Red Fancy Tiger bireyin aktif volkanik toprak üzerinde sabah beslenme kaydı.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: 10-Tank Grid Selector -->
+          <div class="facility-tank-grid" id="facilityTankGrid" role="listbox" aria-label="Üretimhane tank seçimi"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: DRAG-COMPARISON LOUPE, GRADING STANDARD & MARKET SUPERIORITY MATRIX -->
+    <section id="kalite" class="section" aria-labelledby="qualityHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="qualityHeading">Kabuk Sınıflandırma &amp; Sektör Karşılaştırma Tablosu</h2>
+            <p>
+              Sürgüyü sağa-sola kaydırarak stüdyo makro ışıklandırması ile üretimhane tank görüntümüzü karşılaştırın ve Caridora'nın standart e-ticaret sitelerinden farkını inceleyin.
+            </p>
+          </div>
+        </div>
+
+        <div class="quality-split">
+          <!-- Left: Interactive 1:1 Pointer-Captured Comparison Loupe + Grading Tiers -->
+          <div class="compare-loupe-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+              <strong style="font-size:1rem;">Canlı Makro Karşılaştırma Büyüteci (Sürükleyin)</strong>
+              <span class="pill mono">1:1 Kabuk &amp; Pigment Doğrulaması</span>
+            </div>
+
+            <div class="loupe-stage" id="loupeStage" aria-label="Stüdyo makro ve üretimhane kaydı karşılaştırma sürgüsü">
+              <img
+                src="./public/media/authentic/auth-01-red-fancy-colony-poster.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                alt="Üretimhane Tank A gerçek beslenme görüntüsü"
+              >
+              <img
+                class="loupe-top"
+                id="loupeTopImg"
+                src="./public/media/flow/flow-01-red-fancy-hero-still.webp"
+                width="1280"
+                height="720"
+                loading="lazy"
+                alt="4K Stüdyo makro kabuk detayı"
+              >
+              <div class="loupe-divider" id="loupeDivider"></div>
+              <div class="loupe-knob" id="loupeKnob" aria-hidden="true">⇄</div>
+              <span class="loupe-tag loupe-tag--left">4K Makro Detay</span>
+              <span class="loupe-tag loupe-tag--right">Tank A Filtresiz Kayıt</span>
+            </div>
+
+            <div class="grade-tiers">
+              <div class="grade-box">
+                <strong>A / S Koloni Sınıfı</strong>
+                <p>Tam renk doygunluğu, yüksek adaptasyon gücü ve hızlı üreme odaklı başlangıç kolonileri.</p>
+              </div>
+              <div class="grade-box">
+                <strong>SS / SSS Yüksek Seçki</strong>
+                <p>Çatlağı olmayan porselen opak kabuk, bacak segmentlerine inen tam pigmentasyon.</p>
+              </div>
+              <div class="grade-box">
+                <strong>BOA Şampiyon Damızlık</strong>
+                <p>Metalik fildişi sırt tacı ve simetrik galaksi yanak noktalarıyla tekil seçilen elit anaçlar.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Structured 7-Row Superiority Matrix -->
+          <div class="matrix-card">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Kritik Kriter</th>
+                  <th>CARIDORA Üretim Evi</th>
+                  <th>Sıradan Kargo &amp; Petshop Siteleri</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Canlı Varış Garantisi</strong></td>
+                  <td class="matrix-win">%100 Kayıpsız Teslimat · Ücretsiz Telafi veya İade</td>
+                  <td class="matrix-lose">"Kargo riski alıcıya aittir, ölümde telafi yapılmaz"</td>
+                </tr>
+                <tr>
+                  <td><strong>Canlı Kaynağı</strong></td>
+                  <td class="matrix-win">Kendi 10 Tanklık Tesisimizde Yerli Su Üretimi</td>
+                  <td class="matrix-lose">Yüksek kayıp riskli yorgun ithalat veya karışık stok</td>
+                </tr>
+                <tr>
+                  <td><strong>Paket Seçim Yapısı</strong></td>
+                  <td class="matrix-win">Tek Kartta 1 / 5+1 / 10+2 Hediye Bireyli Koloni Seçimi</td>
+                  <td class="matrix-lose">Aynı tür için dağınık tekil ilanlar, hediye birey yok</td>
+                </tr>
+                <tr>
+                  <td><strong>Su Değeri Şeffaflığı</strong></td>
+                  <td class="matrix-win">Torba Üzerinde O Sabah Ölçülen Gerçek pH &amp; TDS Etiketi</td>
+                  <td class="matrix-lose">Kopyala-yapıştır metinler, ölçüm etiketi yok</td>
+                </tr>
+                <tr>
+                  <td><strong>Sevkiyat Öncesi Hazırlık</strong></td>
+                  <td class="matrix-win">24 Saat Açlık Protokolü + Nefes Alan Torba + Saf O₂</td>
+                  <td class="matrix-lose">Yemlenmiş canlı gönderimiyle torbada amonyak yanığı</td>
+                </tr>
+                <tr>
+                  <td><strong>İklim &amp; Hafta Sonu Koruması</strong></td>
+                  <td class="matrix-win">30 mm EPS Strafor + Ücretsiz Isı/Buz Paketi · Pzt–Çar Çıkış</td>
+                  <td class="matrix-lose">Hafta sonu kargo aktarma deposunda bekleme riski</td>
+                </tr>
+                <tr>
+                  <td><strong>Görsel Doğruluk</strong></td>
+                  <td class="matrix-win">Filigransız 4K Makro + 10 Tanktan Filtresiz HD Video</td>
+                  <td class="matrix-lose">Ağır yazılı stok fotoğraflar ve bozuk mobil görünüm</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 4-STAGE THERMAL & PURE-O2 LIVE SHIPPING ENGINEERING -->
+    <section id="sevkiyat" class="section section--alt" aria-labelledby="shipHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="shipHeading">4 Aşamalı Termal &amp; Oksijenli Sevkiyat Mühendisliği</h2>
+            <p>
+              6.000 TL üzeri bir BOA damızlığı da, 650 TL'lik ilk Neocaridina koloninizi de aynı laboratuvar disipliniyle paketliyoruz.
+            </p>
+          </div>
+          <button type="button" class="btn btn--secondary" id="openCertBtn2">Resmi Garanti Belgesini Gör</button>
+        </div>
+
+        <div class="protocol-steps">
+          <article class="step-card">
+            <span class="step-num">AŞAMA 01 · T-24 SAAT</span>
+            <h3>Sindirim Boşaltma &amp; TDS Kaydı</h3>
+            <p>
+              Sevkiyattan 24 saat önce ayrılan koloniye yem verilmez. Taşıma suyuna dışkı ve amonyak karışması tamamen engellenir; tankın güncel TDS ve pH değeri torba etiketine yazılır.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">AŞAMA 02 · OKSİJEN MÜHÜRÜ</span>
+            <h3>Yuvarlak Tabanlı Çift Torba &amp; Tutunma Filesi</h3>
+            <p>
+              Karideslerin sıkışmasını önleyen köşesiz yuvarlak tabanlı torba içine özel tutunma filesi konur; saf oksijen basılarak çift kat sızdırmaz biçimde mühürlenir.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">AŞAMA 03 · İKLİM ZIRHI</span>
+            <h3>30 mm EPS Strafor &amp; 40 Saatlik Isı/Buz Aküsü</h3>
+            <p>
+              Darbe ve sıcaklık değişimini izole eden 3 cm kalınlığında yüksek yoğunluklu EPS kutuya dış hava sıcaklığına göre 40 saat etkili ısıtıcı cep sobası veya soğutucu jel eklenir.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-num">AŞAMA 04 · ADAPTASYON</span>
+            <h3>Damlama Alıştırma Seti &amp; %100 Canlı Varış</h3>
+            <p>
+              Her kutudan adım adım damlama adaptasyon rehberi çıkar. Teslimattan itibaren 2 saat içinde açılmamış torba videosuyla bildirilen olası her kayıp koşulsuz telafi edilir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CATEGORIZED TECHNICAL FAQ + B2B WHOLESALE DESK -->
+    <section id="kurumsal-sss" class="section" aria-labelledby="faqB2bHeading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <h2 id="faqB2bHeading">Teknik Rehber &amp; Kurumsal B2B Tedarik Masası</h2>
+            <p>
+              Bakım, su eşitleme ve sevkiyat sorularınızın yanıtları ile akvaryum mağazaları ve üretimhanelere özel toptan tedarik başvurusu.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-b2b-grid">
+          <div class="faq-stack">
+            <details class="faq-acc" open>
+              <summary>
+                <span>%100 Canlı Varış Garantisi tam olarak hangi koşulları kapsar?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-acc__ans">
+                Kargo paketini teslim aldığınız andan itibaren 2 saat içinde, iç torbayı açmadan net bir şekilde çekeceğiniz 15 saniyelik video kaydı yeterlidir. Nadir de olsa taşıma kaynaklı kayıp görülürse hem hediye bireyler düşülmeden ücretsiz yeni gönderim yapılır hem de talep ederseniz anında ücret iadesi gerçekleştirilir.
+              </div>
+            </details>
+
+            <details class="faq-acc">
+              <summary>
+                <span>Şebeke / çeşme suyunda RO cihazı olmadan hangi karidesler beslenir?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-acc__ans">
+                Yellow Goldenback, Bloody Mary Sakura ve Clea Helena katil salyangoz hatlarımız kloru giderilmiş, en az 24 saat dinlendirilmiş şebeke suyunda (TDS 180 – 280 ppm, pH 6.8 – 7.8) mükemmel gelişim ve üreme performansı gösterir.
+              </div>
+            </details>
+
+            <details class="faq-acc">
+              <summary>
+                <span>Caridina (Red Fancy Tiger, BOA, Shadow Panda) tankı nasıl kurulmalıdır?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-acc__ans">
+                Caridina türleri için tabanda pH değerini 5.5 – 6.0 aralığına tamponlayan aktif karides toprağı, filtrasyonda bol oksijen sağlayan çift süngerli pipo veya HMF filtre ve su kaynağında Caridora GH+ ile 125 – 140 ppm seviyesine remineralize edilmiş saf RO osmos suyu kullanılmalıdır.
+              </div>
+            </details>
+
+            <details class="faq-acc">
+              <summary>
+                <span>Neden 0,8 – 1,4 cm genç damızlık boy gönderiyorsunuz?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-acc__ans">
+                Yaşlı ve ömrünün son çeyreğine girmiş dev anaçlar yeni bir su kimyasına geçtiğinde ilk kabuk değişiminde yüksek kayıp verir. 0,8 – 1,4 cm aralığındaki genç damızlık boy ise yeni akvaryumun bakteri ve TDS yapısına en hızlı adapte olan, birkaç hafta içinde ilk yumurtasını tutan en verimli formdur.
+              </div>
+            </details>
+
+            <details class="faq-acc">
+              <summary>
+                <span>Caridina ve Neocaridina aynı akvaryumda birlikte yaşar mı?</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+              </summary>
+              <div class="faq-acc__ans">
+                Birbirleriyle melezlenmezler; ancak Caridina'nın istediği yumuşak asidik su (pH 5.7) ile Neocaridina'nın sevdiği orta sert su (pH 7.2) farklıdır. Maksimum üreme hızı için her iki grubu kendi ideal parametre tankında ayrı beslemenizi öneririz.
+              </div>
+            </details>
+          </div>
+
+          <!-- Right: B2B Petshop & Breeder Wholesale Desk -->
+          <div class="b2b-card">
+            <span class="pill pill--accent" style="align-self:flex-start;">Kurumsal &amp; Üretimhane Masası</span>
+            <h3>Mağaza &amp; Toptan Koloni Tedariği</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">
+              Türkiye genelindeki akvaryum mağazalarına, petshoplara ve yeni kurulan üretimhanelere 50+ adetlik toptan koloni, su altı Bucephalandra/Moss ve mineral tedariği sağlıyoruz.
+            </p>
+
+            <form id="b2bQuoteForm" class="form-grid">
+              <label>
+                <span>Firma / Üretimhane Adı ve Şehir</span>
+                <input type="text" id="b2bCompany" class="input-field" placeholder="Örn: Akva Atölye · İstanbul" required>
+              </label>
+
+              <label>
+                <span>Talep Edilen Grup</span>
+                <select id="b2bCategory" class="select-field">
+                  <option value="Neocaridina Toptan Koloni (50 - 250 Adet)">Neocaridina Toptan Koloni (50 – 250 Adet)</option>
+                  <option value="Caridina / Taiwan Bee Damızlık Hat">Caridina / Taiwan Bee Damızlık Hat</option>
+                  <option value="Bucephalandra, Bonsai & Canlı Moss Toptan">Bucephalandra, Bonsai &amp; Canlı Moss Toptan</option>
+                  <option value="Mineral, Yem & Seramik Ekipman Bayiliği">Mineral, Yem &amp; Seramik Ekipman Bayiliği</option>
+                </select>
+              </label>
+
+              <label>
+                <span>Tahmini Adet veya Notunuz</span>
+                <input type="text" id="b2bNotes" class="input-field" placeholder="Örn: 100 Goldenback + 100 Bloody Mary + 20 Moss">
+              </label>
+
+              <button type="submit" class="btn btn--full">
+                Toptan Fiyat Listesi &amp; Teklif İste (WhatsApp)
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARCHITECTURAL MULTI-COLUMN FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand" style="margin-bottom:1rem;">
+            <span class="brand__emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28" fill="none">
+                <path d="M5 19.5C5 11.492 11.492 5 19.5 5H24V10.5C24 16.851 18.851 22 12.5 22H8.5L5 24.5V19.5Z" stroke="#c89d6c" stroke-width="2"/>
+                <path d="M10.5 14.5H18.5M13 10.5H19.5" stroke="#f4f1ea" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">CARIDORA</span>
+              <span class="brand__tag">SAFKAN KARİDES &amp; BİYOTOP ÜRETİM EVİ</span>
+            </span>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);max-width:38ch;line-height:1.6;">
+            Kendi on tanklık aktif toprak sistemimizde üretilen safkan süs karidesleri ve su altı biyotop bitkileri. Sıfır ithalat stresi, etiketli su değerleri ve Türkiye geneli %100 canlı varış garantisi.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Koleksiyonlar</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-jump-category="caridina">Caridina &amp; BOA Serisi</button></li>
+            <li><button type="button" data-jump-category="neocaridina">Neocaridina Kolonileri</button></li>
+            <li><button type="button" data-jump-category="biotope">Bucephalandra &amp; Bonsai</button></li>
+            <li><button type="button" data-jump-category="care">GH+ Mineral &amp; Ana Yem</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Üretim &amp; Güvence</h4>
+          <ul class="footer-links">
+            <li><a href="#uretimhane">10-Tank Canlı Kayıt Arşivi</a></li>
+            <li><a href="#su-laboratuvari">Su Uyumluluk Laboratuvarı</a></li>
+            <li><a href="#sevkiyat">4 Aşamalı Termal Paketleme</a></li>
+            <li><button type="button" id="openCertBtnFooter">%100 Canlı Varış Sözleşmesi</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sipariş &amp; Teknik Destek</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:siparis@caridora.com.tr">siparis@caridora.com.tr</a></li>
+            <li><button type="button" id="footerWhatsappBtn">WhatsApp Su Danışma &amp; Sipariş Hattı</button></li>
+            <li><span>Canlı Çıkış Günleri: Pazartesi – Çarşamba</span></li>
+            <li><span>Ödeme: Havale/EFT (%5 Avantaj) · 3D Kart Hazır</span></li>
+            <li><a href="./admin.html">Üretimhane Yönetim Paneli (Admin)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 CARIDORA Safkan Süs Karidesi ve Biyotop Üretim Evi. Tüm hakları saklıdır.</span>
+        <span class="mono">256-Bit SSL · Termal EPS Zırh · %100 Canlı Varış Güvencesi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY 1: PRODUCT DETAIL MODAL (<dialog closedby="any">) -->
+  <dialog id="productModal" class="modal-box" closedby="any" role="dialog" aria-modal="true" aria-labelledby="pdpModalTitle">
+    <div class="dialog-head">
+      <h3 id="pdpModalTitle">Ürün Detayı</h3>
+      <button type="button" class="close-btn" id="closeProductModal">Kapat (Esc)</button>
+    </div>
+    <div class="dialog-content" id="pdpModalBody"></div>
+  </dialog>
+
+  <!-- OVERLAY 2: SLIDE-OVER CART & MULTI-STEP CHECKOUT DRAWER (<dialog closedby="any">) -->
+  <dialog id="cartDrawer" class="sheet-drawer" closedby="any" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="dialog-head">
+      <h3 id="cartDrawerTitle">Sepetim &amp; Canlı Sevkiyat Onayı</h3>
+      <button type="button" class="close-btn" id="closeCartDrawer">Kapat</button>
+    </div>
+
+    <div class="dialog-content">
+      <div class="free-ship-box">
+        <div id="freeShipText" class="tabular">1.500,00 TL ve üzeri siparişlerde EPS termal kargo ücretsizdir.</div>
+        <div class="progress-track">
+          <div id="freeShipBar" class="progress-fill" style="transform:scaleX(0);"></div>
+        </div>
+      </div>
+
+      <div id="cartItemsList" class="cart-list"></div>
+
+      <!-- Order Receipt Box (shown immediately after real order placement) -->
+      <div id="orderReceiptBox" class="receipt-box" style="display:none;"></div>
+
+      <!-- Structured Delivery & Payment Form (Real Backend Order Creation) -->
+      <form id="realCheckoutForm" class="checkout-panel">
+        <strong style="font-size:0.9rem;">Teslimat Adresi &amp; Ödeme Yöntemi</strong>
+
+        <div class="checkout-two-col">
+          <input
+            type="text"
+            id="custFullName"
+            class="input-field"
+            placeholder="Ad Soyad *"
+            required
+          >
+          <input
+            type="tel"
+            id="custPhone"
+            class="input-field"
+            placeholder="Telefon (05xx...) *"
+            required
+          >
+        </div>
+
+        <div class="checkout-two-col">
+          <input
+            type="text"
+            id="custCity"
+            class="input-field"
+            placeholder="İl (Örn: İstanbul) *"
+            required
+          >
+          <input
+            type="text"
+            id="custDistrict"
+            class="input-field"
+            placeholder="İlçe (Örn: Kadıköy)"
+          >
+        </div>
+
+        <input
+          type="text"
+          id="custAddress"
+          class="input-field"
+          placeholder="Açık Teslimat Adresi veya Kargo Şubesi Adı *"
+          required
+        >
+
+        <div class="checkout-selects">
+          <select id="deliveryModeSelect" class="select-field" aria-label="Teslimat şekli">
+            <option value="Adrese Ekspres Teslim">Adrese Ekspres Teslim</option>
+            <option value="Kargo Şubesinden Teslim">Kargo Şubesinden Teslim</option>
+          </select>
+
+          <select id="paymentModeSelect" class="select-field" aria-label="Ödeme yöntemi">
+            <option value="eft">Havale / EFT (%5 İndirim)</option>
+            <option value="whatsapp">WhatsApp Onaylı Ödeme</option>
+            <option value="card">Kredi Kartı (3D Secure)</option>
+          </select>
+        </div>
+
+        <input
+          type="text"
+          id="custOrderNote"
+          class="input-field"
+          placeholder="Sipariş Notu (Örn: Tank videosu veya özel gün tercihi)"
+        >
+
+        <div class="summary-box tabular" style="margin-bottom:0.25rem;">
+          <div class="summary-line">
+            <span>Ara Toplam</span>
+            <span id="sumSubtotal">0,00 TL</span>
+          </div>
+          <div class="summary-line" id="sumDiscountRow">
+            <span style="color:#79d2a6;">Havale / EFT Avantajı (%5)</span>
+            <span id="sumDiscount" style="color:#79d2a6;">-0,00 TL</span>
+          </div>
+          <div class="summary-line">
+            <span>30 mm EPS Termal + Oksijen Kargo</span>
+            <span id="sumShipping">0,00 TL</span>
+          </div>
+          <div class="summary-line summary-line--total">
+            <span>Ödenecek Toplam</span>
+            <span id="sumGrandTotal">0,00 TL</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.55rem;">
+          <button type="submit" class="btn btn--lg btn--full" id="submitRealOrderBtn">
+            Siparişi Kesinleştir &amp; Takip Kodu Oluştur
+          </button>
+          <button type="button" class="btn btn--emerald btn--full" id="checkoutWhatsappBtn">
+            Sepeti Doğrudan WhatsApp'a Gönder
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- OVERLAY 3: SIDE-BY-SIDE SPECIES COMPARISON MODAL (<dialog closedby="any">) -->
+  <dialog id="compareModal" class="modal-box" closedby="any" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="dialog-head">
+      <h3 id="compareModalTitle">Safkan Tür &amp; Su Parametresi Karşılaştırma Tablosu</h3>
+      <div style="display:flex;gap:0.5rem;">
+        <button type="button" class="close-btn" id="clearCompareBtn">Temizle</button>
+        <button type="button" class="close-btn" id="closeCompareModal">Kapat</button>
+      </div>
+    </div>
+    <div class="dialog-content" id="compareModalBody"></div>
+  </dialog>
+
+  <!-- OVERLAY 4: INSTANT COMMAND SEARCH PALETTE (Ctrl+K — zero open animation per Emil Kowalski) -->
+  <dialog id="cmdModal" class="modal-box modal-box--cmd" closedby="any" role="dialog" aria-modal="true" aria-label="Hızlı ürün arama">
+    <div class="cmd-input-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input type="search" id="cmdSearchInput" placeholder="Tür adı, BOA, Goldenback, moss, 130 ppm veya SKU yazın...">
+      <button type="button" class="close-btn" id="closeCmdModal">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmdResultsList"></div>
+  </dialog>
+
+  <!-- OVERLAY 5: OFFICIAL %100 LIVE ARRIVAL GUARANTEE CERTIFICATE -->
+  <dialog id="certModal" class="modal-box modal-box--cert" closedby="any" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div class="dialog-head" style="background:#e2dccf;border-color:#c9c0ae;">
+      <h3 id="certTitle" style="color:#101513;">CARIDORA · %100 Canlı Varış Garanti Taahhütnamesi</h3>
+      <button type="button" class="close-btn" id="closeCertModal" style="background:#d4cdbe;color:#101513;border-color:#b8b09f;">Kapat</button>
+    </div>
+    <div class="dialog-content" style="display:flex;flex-direction:column;gap:1rem;line-height:1.6;">
+      <p><strong>Taahhüt Kapsamı:</strong> Caridora Üretim Evi'nden sipariş edilen tüm canlı karides, salyangoz ve su altı biyotop bitkileri, kargo firmasına teslim edildiği andan alıcıya ulaştığı ana kadar <strong>%100 Caridora Canlı Varış Güvencesi</strong> altındadır.</p>
+      <p><strong>1. Sıfır Alıcı Riski:</strong> Standart sitelerdeki "canlı gönderiminde risk alıcıya aittir" uygulamasını reddediyoruz. Taşıma sürecindeki sıcaklık ve oksijen güvenliği üretimhanemizin sorumluluğundadır.</p>
+      <p><strong>2. Paketleme Standardı:</strong> Tüm canlılar 24 saat yem kesme protokolü sonrasında yuvarlak tabanlı çift kat torba, tutunma filesi, saf oksijen, 30 mm EPS strafor kutu ve mevsime uygun ısıtıcı/soğutucu paket ile sevk edilir.</p>
+      <p><strong>3. Kolay Telafi Süreci:</strong> Kargo tesliminden sonraki ilk 2 saat içinde iç torba açılmadan çekilen net bir video kaydının WhatsApp hattımıza iletilmesi yeterlidir. Hediye bireyler (+1 / +2 / +4) haricinde yaşanabilecek her kayıp için alıcının tercihine göre <strong>ücretsiz yeni gönderim</strong> veya <strong>aynı gün kesintisiz tutar iadesi</strong> yapılır.</p>
+    </div>
+  </dialog>
+
+  <!-- OVERLAY 6: LIVE ORDER TRACKING MODAL (Sipariş Takip) -->
+  <dialog id="trackOrderModal" class="modal-box" closedby="any" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle" style="width:min(680px,calc(100vw - 1.5rem));">
+    <div class="dialog-head">
+      <h3 id="trackModalTitle">Canlı Sevkiyat &amp; Sipariş Takip Sistemi</h3>
+      <button type="button" class="close-btn" id="closeTrackModal">Kapat</button>
+    </div>
+    <div class="dialog-content">
+      <form id="trackOrderForm" style="display:flex;gap:0.55rem;margin-bottom:1.25rem;">
+        <input
+          type="text"
+          id="trackCodeInput"
+          class="input-field mono"
+          style="flex:1;"
+          placeholder="Sipariş Kodu (Örn: CRD-2026-1042)"
+          value="CRD-2026-1042"
+          required
+        >
+        <button type="submit" class="btn">Sorgula</button>
+      </form>
+      <div id="trackOrderResult"></div>
+    </div>
+  </dialog>
+
+  <!-- FLOATING WHATSAPP & LIVE BREEDER CHAT HUB -->
+  <div class="concierge-dock" id="conciergeDock">
+    <section class="concierge-panel" id="conciergePanel" hidden aria-label="Canlı destek ve WhatsApp danışma penceresi">
+      <div class="concierge-head">
+        <div class="concierge-head__agent">
+          <span class="live-dot" aria-hidden="true"></span>
+          <div>
+            <strong id="conciergeAgentName">Caridora Üretimhane Uzmanı</strong>
+            <span id="conciergeStatusText">Çevrimiçi · Tank başından canlı yanıt</span>
+          </div>
+        </div>
+        <button type="button" class="close-btn" id="closeConciergeBtn">Kapat</button>
+      </div>
+
+      <div class="concierge-tabs" role="tablist">
+        <button type="button" class="is-active" data-concierge-tab="chat">Site İçi Canlı Sohbet</button>
+        <button type="button" data-concierge-tab="wa">WhatsApp Hızlı Hat</button>
+      </div>
+
+      <!-- Tab 1: Real Live Backend Chat -->
+      <div class="concierge-body" id="conciergeTabChat">
+        <div class="chat-messages" id="liveChatFeed" aria-live="polite"></div>
+
+        <div class="chat-quick-chips">
+          <button type="button" data-quick-chat="Çeşme suyunda hangi karidesleri önerirsiniz?">Çeşme suyu önerisi</button>
+          <button type="button" data-quick-chat="Red Fancy Tiger ve BOA tankından güncel video görebilir miyim?">BOA tank videosu</button>
+          <button type="button" data-quick-chat="%100 canlı varış garantisi ve kargo süreci nasıl işliyor?">Canlı varış garantisi</button>
+        </div>
+
+        <form id="liveChatForm" class="chat-input-bar">
+          <input
+            type="text"
+            id="liveChatInput"
+            class="input-field"
+            placeholder="Sorunuzu veya su değerlerinizi yazın..."
+            autocomplete="off"
+          >
+          <button type="submit" class="btn btn--sm">Gönder</button>
+        </form>
+
+        <button type="button" class="btn btn--emerald btn--sm btn--full" id="transferChatToWaBtn">
+          Bu Sohbeti WhatsApp'a Aktar
+        </button>
+      </div>
+
+      <!-- Tab 2: Direct 1-Click WhatsApp Starters -->
+      <div class="concierge-body" id="conciergeTabWa" hidden>
+        <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.35rem;">
+          Doğrudan üretimhane WhatsApp hattımıza bağlanarak tank başından anlık video isteyebilir veya sipariş oluşturabilirsiniz:
+        </p>
+
+        <div class="wa-starter-list">
+          <button type="button" class="wa-starter-btn" data-wa-topic="Merhaba Caridora, beğendiğim karides tankından bugünkü damızlıkların kısa canlı videosunu rica edebilir miyim?">
+            <strong>Tanktan Güncel Canlı Video İste</strong>
+            <span>Seçtiğiniz türün o anki akvaryum videosunu gönderelim</span>
+          </button>
+
+          <button type="button" class="wa-starter-btn" data-wa-topic="Merhaba Caridora, akvaryum litrem ve su değerlerim (pH / TDS) için en uygun koloni paketini danışmak istiyorum.">
+            <strong>Su Değerlerime Uygun Tür Danış</strong>
+            <span>TDS / pH ölçümünüzü veya tank fotoğrafınızı paylaşın</span>
+          </button>
+
+          <button type="button" class="wa-starter-btn" data-wa-topic="Merhaba Caridora, WhatsApp üzerinden hızlı koloni siparişi ve Havale/EFT (%5 indirim) bilgisi almak istiyorum.">
+            <strong>WhatsApp Hızlı Sipariş &amp; IBAN</strong>
+            <span>2 dakikada adres ve canlı sevkiyat kaydı</span>
+          </button>
+
+          <button type="button" class="wa-starter-btn" data-wa-topic="Merhaba Caridora, mağaza / üretimhane için 50+ adetlik toptan koloni ve biyotop fiyat listesi rica ediyorum.">
+            <strong>Toptan Mağaza &amp; Üretici Hattı</strong>
+            <span>50+ adetlik B2B kurumsal tedarik</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="concierge-launcher" id="conciergeLauncherBtn" aria-label="WhatsApp ve canlı sohbet penceresini aç">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp &amp; Canlı Destek</span>
+      <span class="concierge-online-badge">Çevrimiçi</span>
+    </button>
+  </div>
+
+  <!-- SONNER-STYLE TOAST CONTAINER -->
+  <div class="toast-viewport" id="toastViewport" aria-live="polite"></div>
+
+  <script defer src="./scripts/catalog.js"></script>
+  <script defer src="./scripts/cloud-store.js"></script>
+  <script defer src="./scripts/app.js"></script>
+</body>
+</html>
