@@ -427,14 +427,14 @@ textarea {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.08rem;
   min-width: 0;
 }
 
 .primary-nav a {
-  padding: 0.45rem 0.62rem;
+  padding: 0.42rem 0.48rem;
   border-radius: var(--radius-sm);
-  font-size: 0.84rem;
+  font-size: 0.81rem;
   font-weight: 500;
   color: var(--ink-soft);
   white-space: nowrap;
